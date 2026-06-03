@@ -21,6 +21,8 @@ from drapi import views
 urlpatterns =  [
     path('admin/', admin.site.urls),
     path("api-auth/", include("rest_framework.urls")),
-    path('aiinfo/', views.course_info),    
-    path('aiinfo/<int:pk>/', views.course_instance),
+    path('aiinfo/', views.course_info, name='course_info'),    
+    path('aiinfo/<int:pk>/', views.course_instance, name='course_instance'),
+    path('aicreate/', views.course_create, name='course_create'),
+
 ]
