@@ -50,10 +50,11 @@ def course_create(request):
         pythondata=JSONParser().parse(stream)
         id=pythondata.get('id')
         ai=course.objects.get(id=id)
-        serz=courseSerializer(ai, data=pythondata, partial=True)
+        serz=courseSerializer(ai, data=pythondata)
+
         if serz.is_valid():
             serz.save()
-            res={"msg":"Course updated successfully"}
+            res={"msg":"data updated successfully"}
             json_data=JSONRenderer().render(res)
             return HttpResponse(json_data, content_type='application/json')
         json_data=JSONRenderer().render(serz.errors)
