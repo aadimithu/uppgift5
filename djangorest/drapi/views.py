@@ -46,11 +46,11 @@ def course_create(request):
     
     if request.method=='PUT':
         jeson_data=request.body
-        stream=io.BytesIO(jeson_data)
+        stream = io.BytesIO(jeson_data)
         pythondata=JSONParser().parse(stream)
         id=pythondata.get('id')
         ai=course.objects.get(id=id)
-        serz=courseSerializer(ai, data=pythondata)
+        serz=courseSerializer(ai, data=pythondata, partial=True)
 
         if serz.is_valid():
             serz.save()
